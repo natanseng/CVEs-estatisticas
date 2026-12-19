@@ -11,6 +11,7 @@ import argparse
 import csv
 import datetime as dt
 import json
+import os
 import sys
 from collections import defaultdict
 
@@ -113,6 +114,7 @@ def main() -> None:
         "years": years,
         "milestones": milestones(current, prior),
     }
+    os.makedirs(os.path.dirname(os.path.abspath(args.json_out)), exist_ok=True)
     with open(args.json_out, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, separators=(",", ":"))
 
