@@ -30,7 +30,9 @@ jobs:
         run: python3 scripts/count_daily.py "$RUNNER_TEMP/cvelistV5" "$RUNNER_TEMP/daily.csv"
 
       - name: Build series
-        run: python3 scripts/build_series.py "$RUNNER_TEMP/daily.csv" data/cumulative.json --check
+        run: |
+          mkdir -p data
+          python3 scripts/build_series.py "$RUNNER_TEMP/daily.csv" data/cumulative.json --check
 
       - name: Commit if changed
         run: |
